@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7f5"><title>Workshop feedback | Cybersecurity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#feedback">Skip to feedback form</a>
+  <header class="topbar"><a class="brand" href="/" aria-label="Cybersecurity Workshop Feedback home"><span class="brand-mark" aria-hidden="true">S</span><span>STUDENT VOICE</span></a><span class="top-note"><span class="live-dot"></span> CYBERSECURITY WORKSHOP</span></header>
+  <main id="feedback" class="page-shell">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow"><span class="eyebrow-line"></span> YOUR FEEDBACK MAKES US STRONGER</p>
+      <h1 id="page-title">Help us make<br>the next one <span>safer.</span></h1>
+      <p class="intro-copy">A few quick thoughts on the cybersecurity workshop. Your feedback helps shape what we learn next.</p>
+      <div class="event-card"><div class="event-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 4.5 6v5.2c0 4.5 3.2 7.8 7.5 9.8 4.3-2 7.5-5.3 7.5-9.8V6L12 3Z" stroke="currentColor" stroke-width="1.6"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><strong>Cybersecurity workshop</strong><span>Student feedback · About 2 minutes</span></div><span class="event-arrow" aria-hidden="true">↗</span></div>
+      <div class="privacy-note"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4" y="8" width="12" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 8V6a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.5"/></svg> Your details are only used to understand workshop feedback.</div>
+    </section>
+    <section class="form-panel" aria-label="Workshop feedback form">
+      <div class="form-heading"><div><p class="section-kicker">FEEDBACK FORM <span>·</span> 01 / 02</p><h2>Start with the basics</h2></div><span class="required-note"><i></i> Required</span></div>
+      {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="alert" role="alert">{% for category, message in messages %}{{ message }}{% endfor %}</div>{% endif %}{% endwith %}
+      <form method="post" action="{{ url_for('index') }}" novalidate>
+        <div class="field-grid">
+          <div class="field full"><label for="name">Full name <span>*</span></label><input id="name" name="name" autocomplete="name" placeholder="e.g. Aanya Sharma" required maxlength="120" value="{{ form.get('name', '') }}" {% if errors.get('name') %}aria-invalid="true" aria-describedby="name-error"{% endif %}>{% if errors.get('name') %}<small class="field-error" id="name-error">{{ errors.name }}</small>{% endif %}</div>
+          <div class="field full"><label for="email">College email <span>*</span></label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@college.edu" required maxlength="254" value="{{ form.get('email', '') }}" {% if errors.get('email') %}aria-invalid="true" aria-describedby="email-error"{% endif %}>{% if errors.get('email') %}<small class="field-error" id="email-error">{{ errors.email }}</small>{% endif %}</div>
+          <div class="field"><label for="branch">Branch <span>*</span></label><select id="branch" name="branch" required {% if errors.get('branch') %}aria-invalid="true" aria-describedby="branch-error"{% endif %}><option value="" disabled {% if not form.get('branch') %}selected{% endif %}>Select branch</option>{% for branch in ['Computer Science', 'Information Technology', 'Electronics & Communication', 'Electrical Engineering', 'Mechanical Engineering', 'Civil Engineering', 'Other'] %}<option value="{{ branch }}" {% if form.get('branch') == branch %}selected{% endif %}>{{ branch }}</option>{% endfor %}</select>{% if errors.get('branch') %}<small class="field-error" id="branch-error">{{ errors.branch }}</small>{% endif %}</div>
+          <div class="field"><label for="year">Year of study <span>*</span></label><select id="year" name="year" required {% if errors.get('year') %}aria-invalid="true" aria-describedby="year-error"{% endif %}><option value="" disabled {% if not form.get('year') %}selected{% endif %}>Select year</option>{% for year in ['1st year', '2nd year', '3rd year', '4th year', 'Other'] %}<option value="{{ year }}" {% if form.get('year') == year %}selected{% endif %}>{{ year }}</option>{% endfor %}</select>{% if errors.get('year') %}<small class="field-error" id="year-error">{{ errors.year }}</small>{% endif %}</div>
+          <div class="field full"><label for="roll_no">Roll number <span>*</span></label><input id="roll_no" name="roll_no" autocomplete="off" placeholder="Enter your roll number" required maxlength="50" value="{{ form.get('roll_no', '') }}" {% if errors.get('roll_no') %}aria-invalid="true" aria-describedby="roll-no-error"{% endif %}>{% if errors.get('roll_no') %}<small class="field-error" id="roll-no-error">{{ errors.roll_no }}</small>{% endif %}</div>
+        </div>
+        <div class="divider"></div>
+        <div class="rating-heading"><div><p class="section-kicker">YOUR TAKEAWAYS <span>·</span> 02 / 02</p><h2>How did we do?</h2></div><span class="scale-hint">1 = Not great <b>·</b> 5 = Excellent</span></div>
+        <div class="ratings">{% for key, label in ratings.items() %}<fieldset class="rating-row"><legend>{{ label }} <span>*</span></legend><div class="rating-options" {% if errors.get(key) %}aria-describedby="{{ key }}-error"{% endif %}>{% for n in range(1, 6) %}<label class="rating-choice"><input type="radio" name="{{ key }}" value="{{ n }}" required {% if form.get(key)|int == n %}checked{% endif %}><span>{{ n }}</span></label>{% endfor %}</div>{% if errors.get(key) %}<small class="field-error rating-error" id="{{ key }}-error">{{ errors[key] }}</small>{% endif %}</fieldset>{% endfor %}</div>
+        <div class="field comments-field"><label for="comments">Anything else you'd like us to know? <span>*</span></label><textarea id="comments" name="comments" rows="3" maxlength="2000" placeholder="A topic you loved, something we could improve…" required {% if errors.get('comments') %}aria-invalid="true" aria-describedby="comments-error"{% endif %}>{{ form.get('comments', '') }}</textarea>{% if errors.get('comments') %}<small class="field-error" id="comments-error">{{ errors.comments }}</small>{% endif %}</div>
+        <div class="submit-row"><p>Thanks for helping us build a safer campus.</p><button type="submit">Send feedback <span aria-hidden="true">→</span></button></div>
+      </form>
+    </section>
+  </main>
+  <footer class="footer"><span>STUDENT VOICE <span class="footer-dot">·</span> CYBERSECURITY WORKSHOP</span><span>MADE FOR A SAFER DIGITAL TOMORROW</span></footer>
+  <script>
+    const feedbackForm = document.querySelector('form');
+    feedbackForm.addEventListener('submit', (event) => {
+      const invalidControls = [];
+      const setError = (target, id, message) => {
+        let error = document.getElementById(id);
+        if (!error) {
+          error = document.createElement('small');
+          error.id = id;
+          error.className = id.endsWith('-error') && id.includes('_rating') ? 'field-error rating-error' : 'field-error';
+          target.append(error);
+        }
+        error.textContent = message;
+      };
+      const clearError = (id) => document.getElementById(id)?.remove();
+
+      feedbackForm.querySelectorAll('input:not([type="radio"]), select, textarea').forEach((control) => {
+        const id = `${control.name.replaceAll('_', '-')}-error`;
+        clearError(id);
+        control.removeAttribute('aria-invalid');
+        control.removeAttribute('aria-describedby');
+        let message = '';
+        if (!control.value.trim()) message = `${control.labels[0].textContent.replace('*', '').trim()} is required.`;
+        else if (control.type === 'email' && control.validity.typeMismatch) message = 'Enter a valid email address, such as name@example.com.';
+        if (message) {
+          control.setAttribute('aria-invalid', 'true');
+          control.setAttribute('aria-describedby', id);
+          setError(control.closest('.field'), id, message);
+          invalidControls.push(control);
+        }
+      });
+
+      feedbackForm.querySelectorAll('.rating-row').forEach((row) => {
+        const radio = row.querySelector('input[type="radio"]');
+        const id = `${radio.name}-error`;
+        clearError(id);
+        row.querySelector('.rating-options').removeAttribute('aria-describedby');
+        if (!row.querySelector('input[type="radio"]:checked')) {
+          row.querySelector('.rating-options').setAttribute('aria-describedby', id);
+          setError(row, id, `Please rate ${row.querySelector('legend').textContent.replace('*', '').trim().toLowerCase()}.`);
+          invalidControls.push(radio);
+        }
+      });
+
+      if (invalidControls.length) {
+        event.preventDefault();
+        invalidControls[0].focus();
+        invalidControls[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+  </script>
+</body>
+</html>
